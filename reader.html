@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reading Page</title>
+  <style>
+    body { margin: 0; background: #f7f6f2; color: #1b1b1d; font-family: Georgia, serif; line-height: 1.75; }
+    header { background: #fff; border-bottom: 1px solid #dcdad2; padding: .9rem 1.25rem; font-family: system-ui, sans-serif; display: flex; gap: 1rem; align-items: center; }
+    main { max-width: 720px; margin: 2rem auto; padding: 0 1.25rem 4rem; font-size: 1.12rem; }
+    button { padding: .35rem .65rem; border: 1px solid #dcdad2; background: #fff; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../index.html">← All Collections</a>
+    <span style="margin-left:auto;">
+      <button id="dec" type="button">A-</button>
+      <button id="inc" type="button">A+</button>
+    </span>
+  </header>
+  <main id="article">
+    <h1>Sample Title</h1>
+    <p>Paste your text paragraphs here.</p>
+  </main>
+  <script>
+    let size = 1.12;
+    const article = document.getElementById("article");
+    document.getElementById("inc").onclick = () => { size = Math.min(1.6, +(size + 0.1).toFixed(2)); article.style.fontSize = size + "rem"; };
+    document.getElementById("dec").onclick = () => { size = Math.max(0.9, +(size - 0.1).toFixed(2)); article.style.fontSize = size + "rem"; };
+  </script>
+</body>
+</html>
