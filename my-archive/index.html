@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>List of Collections</title>
+  <style>
+    :root { --bg: #f7f6f2; --paper: #ffffff; --ink: #1b1b1d; --muted: #5c5c63; --line: #dcdad2; --accent: #1d4ed8; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.6; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); padding: 1rem 1.5rem; }
+    nav { max-width: 960px; margin: 0 auto; display: flex; gap: 1.25rem; flex-wrap: wrap; font-family: system-ui, sans-serif; font-size: .95rem; }
+    nav a { color: var(--ink); text-decoration: none; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem 3rem; }
+    .toolbar { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-family: system-ui, sans-serif; }
+    input[type="search"] { flex: 1; min-width: 220px; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+    button { padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); cursor: pointer; }
+    details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin-bottom: .9rem; }
+    summary { font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+    ul.chapters { list-style: none; margin: .65rem 0 .25rem 1.1rem; padding: 0; }
+    ul.chapters li { margin: .35rem 0; }
+    ul.chapters a { color: var(--accent); text-decoration: none; }
+    ul.chapters a:hover { text-decoration: underline; }
+    .sub { color: var(--muted); font-size: .9rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="index.html">List of Collections</a>
+      <a href="#about">About</a>
+      <a href="#search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>List of Collections</h1>
+    <p class="sub">Hierarchical archive index linking directly to standalone reading pages.</p>
+
+    <div class="toolbar" id="search">
+      <input id="filter" type="search" placeholder="Filter collections or chapters..." />
+      <button id="expandAll" type="button">Expand all</button>
+      <button id="collapseAll" type="button">Collapse all</button>
+    </div>
+
+    <div id="archive"></div>
+  </main>
+
+  <script>
+    // Replace this data with your own collections and URLs (or generate index.html from Markdown/HTML files).
+    const COLLECTIONS = [
+      {
+        title: "The Psychology of Persuasion",
+        items: [
+          { title: "INTRODUCTION", href: "texts/letters/father.html" },
+          { title: "Chapter-1", href: "texts/letters/last-writings.html" }
+        ]
+      },
+      {
+        title: "Essays on History",
+        items: [
+          { title: "Chapter 1: Where Are We?", href: "texts/history/ch1.html" },
+          { title: "Chapter 2: Memory & Identity", href: "texts/history/ch2.html" }
+        ]
+      }
+    ];
+
+    const archive = document.getElementById("archive");
+    const filterInput = document.getElementById("filter");
+
+    function render(query = "") {
+      const q = query.trim().toLowerCase();
+      archive.innerHTML = "";
+
+      COLLECTIONS.forEach((col) => {
+        const matches = col.items.filter(
+          (it) => !q || col.title.toLowerCase().includes(q) || it.title.toLowerCase().includes(q)
+        );
+        if (q && matches.length === 0) return;
+
+        const details = document.createElement("details");
+        details.open = Boolean(q);
+
+        const summary = document.createElement("summary");
+        summary.textContent = `${col.title} (${matches.length})`;
+        details.appendChild(summary);
+
+        const ul = document.createElement("ul");
+        ul.className = "chapters";
+        matches.forEach((it) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = it.href;
+          a.textContent = it.title;
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+
+        details.appendChild(ul);
+        archive.appendChild(details);
+      });
+    }
+
+    filterInput.addEventListener("input", (e) => render(e.target.value));
+    document.getElementById("expandAll").onclick = () =>
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+    document.getElementById("collapseAll").onclick = () =>
+      document.querySelectorAll("details").forEach((d) => (d.open = false));
+
+    render();
+  </script>
+</body>
+</html>
